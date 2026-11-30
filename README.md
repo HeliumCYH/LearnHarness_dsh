@@ -1,6 +1,6 @@
 # learnharness-dsh
 
-The [LearnHarness](https://github.com/amosblomqvist/learnharness) teaching loop, ported to DeepSeek Harness as a bundle: two presets, two skills, seven tools, and plain-JSON workspace state.
+The [LearnHarness](https://github.com/amosblomqvist/learnharness) teaching loop, ported to DeepSeek Harness as a bundle: two presets, two skills, twelve tools, and plain-JSON workspace state.
 
 The method is the point. Its core: measure where understanding actually ends, plan the minimal dependency path to the goal, then teach **one reasoning step at a time**, checking each step before building on it, until the goal feels obviously true rather than merely familiar.
 
@@ -73,7 +73,7 @@ The tools write under `<session working directory>/learning/`:
 ## Testing
 
 ```bash
-node test/host-smoke.mjs     # 18 checks: tools, routes, async card, topics, memory, graph, practice
+node test/host-smoke.mjs     # 24 checks: tools, routes, async card, multi-select, skip, wake-up, topics, memory, graph, practice
 node test/client-smoke.mjs   # client registrations: page, dock, toolview
 ```
 
