@@ -1,0 +1,70 @@
+learnharness-dsh — LearnHarness for DeepSeek Harness
+====================================================
+
+This bundle adapts the teaching method and prompts of the LearnHarness project:
+
+  LearnHarness — an agent harness for learning
+  https://github.com/amosblomqvist/learnharness
+  Copyright (C) LearnHarness contributors
+  Licensed under the GNU Affero General Public License, version 3 (AGPL-3.0-only)
+
+Upstream files adapted (text only; no upstream application code is copied):
+
+  docs/teaching-methodology.md
+      -> skills/learning-harness-teach/SKILL.md (sections 1-3, adapted)
+  src/agent/prompts/system-prompt.md
+      -> skills/learning-harness-teach/SKILL.md (section 1)
+  src/agent/prompts/teacher/05-method.md
+  src/agent/prompts/teacher/10-planning.md
+  src/agent/prompts/teacher/20-teaching.md
+  src/agent/prompts/teacher/28-predictions.md
+  src/agent/prompts/teacher/30-question-principles.md
+      -> skills/learning-harness-teach/SKILL.md (sections 3-8)
+  src/agent/prompts/prober/10-probe-doctrine.md
+      -> skills/learning-harness-teach/SKILL.md (section 4)
+  src/agent/prompts/shared/25-confidence.md
+  src/agent/prompts/shared/16-mental-model.md
+      -> skills/learning-harness-teach/SKILL.md (sections 4 and 7)
+  src/agent/prompts/practice/00-base.md
+  src/agent/prompts/practice/10-doctrine.md
+      -> skills/learning-harness-practice/SKILL.md
+  docs/architecture.md, docs/flashcards-vision.md
+      -> README limits and the graph sections (behaviour described, not copied)
+
+Changes made on 2026-11-28 (AGPL-3.0 section 5 notice):
+
+  * Re-targeted every harness-specific mechanism to DeepSeek Harness:
+    probe/quiz/recall -> learn_check and learn_recall over the DSH question
+    card; plan_init (Mermaid DAG with a live map widget) -> learn_plan (validated
+    DAG returning a Markdown outline); problem/conclude -> learn_problem,
+    learn_submit and learn_conclude; automatic graph extraction -> learn_graph,
+    written explicitly by the model; background research/PDF jobs -> web_search,
+    web_fetch and ordinary file reads.
+  * Removed mechanisms this port does not reproduce: the live plan map, the
+    per-question confidence slider baked into the card, the separate thinking
+    field on every question, the side-question companion, and the extraction
+    pipeline. The SKILL files state each loss where it changes the method.
+  * Condensed and re-ordered the doctrine so each phase is self-contained, and
+    translated the learner-facing fixed strings (I-don't-know option, confidence
+    labels, follow-up prompts) into English and Chinese.
+  * Wrote the Host plugin, presets, and manifests from scratch for the DSH
+    plugin API. Those files are original to this bundle.
+  * `client.js` implements, from scratch for the DSH client slot API, the
+    interaction shape of LearnHarness's question card (collapsed reveal,
+    confidence, reasoning). No client source was copied.
+  * The asynchronous pose/answer flow (pending question on disk, card polling
+    the host, a new turn after answering, `learn_status` marking answers
+    delivered, `learn_answer` as the no-UI fallback) is adapted from the
+    independent DSH port `dsh-learnharness` by tianweichao
+    (https://github.com/tianweichao/dsh-learnharness, AGPL-3.0). Its code was
+    read for the mechanism; the implementation here is our own.
+
+Licensing:
+
+  This bundle as a whole is a derivative work of LearnHarness and is therefore
+  distributed under AGPL-3.0-only (see LICENSE). The full corresponding source
+  is this directory. If you modify this bundle and let others interact with it
+  over a network, AGPL-3.0 section 13 requires you to offer them this source.
+
+  "LearnHarness" is used descriptively to identify the origin of the method.
+  This bundle is not affiliated with or endorsed by the LearnHarness project.

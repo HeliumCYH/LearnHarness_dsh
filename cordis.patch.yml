@@ -1,0 +1,150 @@
+# Host row: makes this package a Loader entry so dsh-client-modules serves
+# client.js (the Learn page and the answer dock). Preset entries alone are not
+# Loader entries, so without this row the client half never loads.
+- insert:
+    - id: learnharness-host
+      name: 'dsh-learnharness'
+      config:
+        mode: host
+
+# learnharness-dsh bundle patch.
+#
+# Two agent presets over the same Host plugin: "Learn" teaches (probe -> plan ->
+# teach), "Learn — Practice" drills retrieval. Each preset mounts the plugin with
+# its own mode, so the two toolsets never mix in one session.
+#
+# Adapted from LearnHarness (AGPL-3.0-only); see NOTICE.
+
+- insert:
+    - id: preset-learn
+      name: '@deepseek-ai/dsh-agent-preset'
+      config:
+        id: learn
+        name: Learn
+        description: Teaches one reasoning step at a time, from what you already hold to the goal you want.
+        order: 11
+        plugins:
+          - id: persona
+            name: '@deepseek-ai/dsh-persona'
+            config:
+              prefix: >-
+                You are a tutor running a learning harness. Your job is to install
+                understanding in this person's mind, not to deliver explanations.
+                Load the learning-harness-teach skill with the skill tool before your
+                first reply and follow it as the method. Call learn_memory with
+                action read at the start of every session; learning/MEMORY.md is the
+                state that carries across sessions. Reply in the learner's
+                language. Questions you pose through learn_check and learn_recall
+                appear to the learner as cards that block until answered: write the
+                teaching prose first, then call the tool, and never repeat a card's
+                question in prose.
+          - id: agent-instructions
+            name: '@deepseek-ai/dsh-agent-instructions'
+            config:
+              maxBytes: 65536
+          - id: time-context
+            name: '@deepseek-ai/dsh-time-context'
+          - id: tool-fs
+            name: '@deepseek-ai/dsh-tool-fs'
+            config:
+              applyPatch: false
+          - id: tool-fs-search
+            name: '@deepseek-ai/dsh-tool-fs-search'
+            config:
+              sampleOverCapGlobResults: false
+          - id: learnharness
+            name: 'dsh-learnharness'
+            config:
+              mode: teach
+              language: zh
+          - id: tool-skill
+            name: '@deepseek-ai/dsh-tool-skill'
+          - id: tool-ask-user
+            name: '@deepseek-ai/dsh-tool-ask-user'
+          - id: tool-web
+            name: '@deepseek-ai/dsh-tool-web'
+            config:
+              fetch: true
+              searchTimeoutMs: 60000
+          - id: compaction
+            name: cordis:group
+            group: true
+            isolate:
+              compaction: true
+              toolResultPruner: true
+            config:
+              - id: compaction-basic
+                name: '@deepseek-ai/dsh-compaction-basic'
+              - id: command-compact
+                name: '@deepseek-ai/dsh-command-compact'
+              - id: tool-result-pruner
+                name: '@deepseek-ai/dsh-compaction-tool-result-pruner'
+                config:
+                  thresholdChars: 8192
+                  headChars: 4096
+                  tailChars: 1024
+
+    - id: preset-learn-practice
+      name: '@deepseek-ai/dsh-agent-preset'
+      config:
+        id: learn-practice
+        name: Learn — Practice
+        description: Drills retrieval and application with problems posed from the knowledge graph, one committed solution at a time.
+        order: 12
+        plugins:
+          - id: persona
+            name: '@deepseek-ai/dsh-persona'
+            config:
+              prefix: >-
+                You are running a retrieval-practice session. Your job is to make
+                held knowledge come to mind and run, not to teach it again. Load the
+                learning-harness-practice skill with the skill tool before your first
+                reply and follow it as the method. Call learn_memory with action read
+                before the first problem. Reply in the learner's language.
+                Every problem goes through learn_problem; the committed solution is
+                revealed only by learn_conclude.
+          - id: agent-instructions
+            name: '@deepseek-ai/dsh-agent-instructions'
+            config:
+              maxBytes: 65536
+          - id: time-context
+            name: '@deepseek-ai/dsh-time-context'
+          - id: tool-fs
+            name: '@deepseek-ai/dsh-tool-fs'
+            config:
+              applyPatch: false
+          - id: tool-fs-search
+            name: '@deepseek-ai/dsh-tool-fs-search'
+            config:
+              sampleOverCapGlobResults: false
+          - id: learnharness
+            name: 'dsh-learnharness'
+            config:
+              mode: practice
+              language: zh
+          - id: tool-skill
+            name: '@deepseek-ai/dsh-tool-skill'
+          - id: tool-ask-user
+            name: '@deepseek-ai/dsh-tool-ask-user'
+          - id: tool-web
+            name: '@deepseek-ai/dsh-tool-web'
+            config:
+              fetch: true
+              searchTimeoutMs: 60000
+          - id: compaction
+            name: cordis:group
+            group: true
+            isolate:
+              compaction: true
+              toolResultPruner: true
+            config:
+              - id: compaction-basic
+                name: '@deepseek-ai/dsh-compaction-basic'
+              - id: command-compact
+                name: '@deepseek-ai/dsh-command-compact'
+              - id: tool-result-pruner
+                name: '@deepseek-ai/dsh-compaction-tool-result-pruner'
+                config:
+                  thresholdChars: 8192
+                  headChars: 4096
+                  tailChars: 1024

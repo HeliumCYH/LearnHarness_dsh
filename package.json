@@ -1,0 +1,55 @@
+{
+  "name": "dsh-learnharness",
+  "version": "1.0.0",
+  "description": "The LearnHarness teaching loop for DeepSeek Harness: two agent presets, two skills, and the tools that teach one reasoning step at a time.",
+  "license": "AGPL-3.0-only",
+  "type": "module",
+  "main": "index.js",
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "deepseek-harness",
+    "learning",
+    "teaching",
+    "socratic",
+    "learnharness"
+  ],
+  "engines": {
+    "dsh": ">=0.2.2-rc.5"
+  },
+  "exports": {
+    ".": "./index.js",
+    "./package.json": "./package.json",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg",
+    "./client": "./client.js"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "cordis.patch.yml",
+    "skills",
+    "locale",
+    "docs",
+    "test",
+    "icon.svg",
+    "LICENSE",
+    "NOTICE",
+    "README.md"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-conversation"
+      ]
+    }
+  },
+  "scripts": {
+    "test": "node test/host-smoke.mjs && node test/client-smoke.mjs"
+  }
+}

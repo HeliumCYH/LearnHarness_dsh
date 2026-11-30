@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "LearnHarness 教学循环",
+    "description": "一次只推进一个推理步骤的教学与练习：依赖计划、每步一检、工作区知识图谱。",
+    "detail": "docs/DETAIL.md"
+  }
+}

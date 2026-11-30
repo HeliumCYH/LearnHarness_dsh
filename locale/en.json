@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Learning harness",
+    "description": "Teaches and drills one thing at a time: a dependency plan, one reasoning step per turn, graded checks, and a workspace knowledge graph.",
+    "detail": "docs/DETAIL.md"
+  }
+}
